@@ -15,4 +15,5 @@
     <dimen name="icon_lg">48dp</dimen>
     <dimen name="list_bottom_padding">96dp</dimen>
     <dimen name="zoom_button_size">48dp</dimen>
+    <dimen name="touch_target">48dp</dimen>
 </resources>

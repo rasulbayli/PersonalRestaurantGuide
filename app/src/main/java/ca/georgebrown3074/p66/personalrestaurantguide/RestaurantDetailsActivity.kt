@@ -117,7 +117,7 @@ class RestaurantDetailsActivity : AppCompatActivity() {
             restaurant?.let { RestaurantIntents.openDirections(this, it) }
         }
         findViewById<View>(R.id.btnShare).setOnClickListener {
-            restaurant?.let { RestaurantIntents.shareByEmail(this, it) }
+            restaurant?.let { RestaurantIntents.showShareOptions(this, it) }
         }
 
         lifecycleScope.launch {
@@ -194,6 +194,15 @@ class RestaurantDetailsActivity : AppCompatActivity() {
                 }
             }
             row.findViewById<TextView>(R.id.txtPhone).text = phone
+            // Tapping a number opens the dialer; the "No phone number" row does nothing.
+            if (phones.isEmpty()) {
+                row.setOnClickListener(null)
+                row.isClickable = false
+                row.contentDescription = null
+            } else {
+                row.setOnClickListener { RestaurantIntents.dialPhone(this, phone) }
+                row.contentDescription = getString(R.string.call_phone, phone)
+            }
         }
     }
 

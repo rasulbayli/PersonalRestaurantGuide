@@ -1,11 +1,11 @@
 # Personal Restaurant Guide
 
 COMP3074 Mobile Application Development I, Team P66. An Android app for keeping track of the
-restaurants you visit, rating them and sharing them by email.
+restaurants you visit, rating them and sharing them by email, Facebook or X (Twitter).
 
 **Team:** Alikhan Zhilkibayev, Kerem Bas, Rasul Dadashbayli, Pintoo Himani
 
-## Status: Functional Prototype
+## Status: Final Implementation (v2.0)
 
 | Feature | State |
 |---|---|
@@ -18,8 +18,11 @@ restaurants you visit, rating them and sharing them by email.
 | Map preview and full-screen map with current location | Done, Google Maps SDK (needs an API key, see below) |
 | Directions from your current location | Done, opens Google Maps |
 | Share by email | Done |
+| Share to Facebook (bonus) | Done: Facebook app if installed, otherwise Facebook's web share page |
+| Share to X / Twitter (bonus) | Done: X app if installed, otherwise the web post page |
+| Share with other apps | Done, system share sheet |
+| Call a restaurant | Done: tap a phone number on the details screen to open the dialer |
 | About screen with team members, Splash screen with logo | Done |
-| Share to Facebook or Twitter (optional bonus) | Not started |
 
 ## Run it
 
@@ -52,6 +55,10 @@ Without a key the app still runs, and the map areas show a message instead of a 
   through Kotlin Flow, so they update whenever the data changes.
 - **Address lookup:** `AddressLookup` wraps Geocoder. If the lookup can't run, for example offline,
   the restaurant is still saved and the details screen tries again later.
+- **Sharing:** the Share button opens a menu with Email, Facebook, X (Twitter) and Other apps.
+  The Facebook app only accepts a link, so it receives the restaurant's Google Maps link; X
+  receives a short message with the rating and the link. All sharing code is in
+  `ui/RestaurantIntents`.
 - **Location:** the full map asks for location permission only when you tap the location button, then
   uses the Fused Location Provider.
 
